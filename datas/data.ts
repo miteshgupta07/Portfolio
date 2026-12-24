@@ -55,23 +55,6 @@ export const technologies = [
     iconLink: "svgs/amazon-aws.svg",
   },
   {
-    name: "FastAPI",
-    iconLink: "https://cdn.simpleicons.org/fastapi",
-  },
-  {
-    name: "LangChain",
-    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/langgraph-langchain/color.svg",
-  },
-  {
-    name: "LangGraph",
-    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/langchain-corporate/default.svg",
-  },
-  {
-    name: "Python",
-    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg",
-  },
-
-  {
     name: "Docker",
     iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/docker-badge/default.svg",
   },
@@ -82,6 +65,22 @@ export const technologies = [
   {
     name: "MLFlow",
     iconLink: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/ml-flow-wordmark-dark.svg",
+  },
+  {
+    name: "Python",
+    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/python/default.svg",
+  },
+  {
+    name: "FastAPI",
+    iconLink: "https://cdn.simpleicons.org/fastapi",
+  },
+  {
+    name: "LangChain",
+    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/langgraph-langchain/color.svg",
+  },
+  {
+    name: "LangGraph",
+    iconLink: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/langchain-corporate/default.svg",
   },
   {
     name: "HTML",
