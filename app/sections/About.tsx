@@ -22,27 +22,27 @@ const About = () => {
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [messages, setMessages] = useState<Message[]>([]);
-  
+
   // Initialize chat state based on screen size on component mount
   useEffect(() => {
     const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
     setIsChatOpen(isDesktop);
   }, []);
-  
+
   // Load chat history on component mount
   useEffect(() => {
     const loadHistory = async () => {
       const sessionId = sessionIdRef.current;
-      
+
       try {
         const response = await fetch(`https://api.researchmate.me/history?session_id=${sessionId}`);
-        
+
         if (!response.ok) {
           throw new Error('Failed to load history');
         }
-        
+
         const data = await response.json();
-        
+
         if (data.messages && data.messages.length > 0) {
           const loadedMessages: Message[] = data.messages.map((msg: any, index: number) => ({
             id: index + 1,
@@ -71,7 +71,7 @@ const About = () => {
         }]);
       }
     };
-    
+
     loadHistory();
   }, []);
   const [input, setInput] = useState('');
@@ -93,7 +93,7 @@ const About = () => {
     if (!input.trim() || isLoading) return;
 
     const userInput = input.trim();
-    
+
     // Add user message
     const userMessage: Message = {
       id: Date.now(),
@@ -108,7 +108,7 @@ const About = () => {
 
     try {
       const sessionId = sessionIdRef.current;
-      
+
       const response = await fetch('https://api.researchmate.me/portfolio/chat', {
         method: 'POST',
         headers: {
@@ -125,25 +125,25 @@ const About = () => {
       }
 
       const data = await response.json();
-      
+
       const botMessage: Message = {
         id: Date.now() + 1,
         text: data.response || "I received your message but couldn't generate a response.",
         sender: 'bot',
         timestamp: new Date(),
       };
-      
+
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error('Chat API error:', error);
-      
+
       const errorMessage: Message = {
         id: Date.now() + 1,
         text: "Sorry, something went wrong. Please try again.",
         sender: 'bot',
         timestamp: new Date(),
       };
-      
+
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -178,7 +178,7 @@ const About = () => {
               >
                 {/* Animated glow effect */}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#ffd700] to-[#ffd700] blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-500"></div>
-                
+
                 <div className="relative flex items-center gap-3">
                   {/* AI Icon */}
                   <svg
@@ -225,7 +225,7 @@ const About = () => {
                             </p>
                           </div>
                         </div>
-                        
+
                         {/* Close button */}
                         <button
                           onClick={() => setIsChatOpen(false)}
@@ -252,23 +252,21 @@ const About = () => {
                     </div>
 
                     {/* Messages Area */}
-                    <div 
+                    <div
                       ref={messagesContainerRef}
                       className="flex-1 overflow-y-auto px-6 py-6 space-y-4 scrollbar-thin scrollbar-thumb-[#ffd700] scrollbar-track-[#262626]"
                     >
                       {messages.map((message) => (
                         <div
                           key={message.id}
-                          className={`flex ${
-                            message.sender === 'user' ? 'justify-end' : 'justify-start'
-                          } animate-fadeIn`}
+                          className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'
+                            } animate-fadeIn`}
                         >
                           <div
-                            className={`max-w-[80%] rounded-2xl px-5 py-3 transition-all duration-300 ${
-                              message.sender === 'user'
+                            className={`max-w-[80%] rounded-2xl px-5 py-3 transition-all duration-300 ${message.sender === 'user'
                                 ? 'bg-gradient-to-br from-[#ffd700] to-[#ffed4e] text-[#121212] shadow-lg shadow-[#ffd700]/30'
                                 : 'bg-gradient-to-br from-[#262626] to-[#1a1a1a] text-[#ffffff] shadow-lg shadow-black/50 border border-[#ffffff]/5'
-                            }`}
+                              }`}
                           >
                             <div className="text-sm leading-relaxed font-medium">
                               {message.sender === 'user' ? (
@@ -387,26 +385,30 @@ const About = () => {
           </div>
 
           {/* Right half - contains article text */}
+
           <div className="w-full lg:w-1/2">
             <article className="text-justify">
-              I am an AI Engineer with 2 years of hands-on industry experience, 
-              building and deploying real-world AI systems in production environments. 
-              I have worked on multiple projects within a professional setting, 
-              contributing to end-to-end machine learning and generative AI solutions.
+              I'm driven by the idea of turning intelligent technology into products
+              that solve real-world problems. With 2 years of hands-on industry
+              experience, I work at the intersection of Artificial Intelligence
+              and software engineering, building solutions that go beyond experimentation.
               <br />
               <br />
-              My work spans generative AI, machine learning, deep learning, natural 
-              language processing, and computer vision, with a strong focus on solving 
-              practical business problems. I have experience taking models from 
-              experimentation to deployment, working closely with data, APIs, and scalable systems.
+              My work spans Machine Learning, Deep Learning, Generative AI,
+              Agentic AI, Voice AI, and Computer Vision, combined with modern
+              frontend and backend engineering. From developing intelligent
+              systems and LLM-powered workflows to building interactive web
+              applications and real-time voice experiences, I enjoy working
+              across the entire product development lifecycle.
               <br />
               <br />
-              I enjoy working on complex problems, building reliable AI solutions, and 
-              continuously improving systems based on real usage and feedback.
+              I enjoy taking ideas from concept to deployment, solving complex
+              engineering challenges, and building AI-powered products that
+              are practical, reliable, and useful in the real world.
             </article>
           </div>
-        </div>
-      </section>
+      </div>
+    </section >
     </>
   );
 };
