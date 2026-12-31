@@ -25,7 +25,7 @@ const Header = () => {
           AI Engineer
         </Badge>
           <p className="mt-2 text-sm sm:text-base md:text-lg lg:text-xl">
-            I build and deploy end-to-end intelligent AI systems that solve real-world problems using machine learning and generative AI.
+            I turn ideas into intelligent products, building AI systems that think, learn, <br></br>and solve problems beyond the screen.
           </p>
         </div>
         <Button asChild variant={"outline"}>
